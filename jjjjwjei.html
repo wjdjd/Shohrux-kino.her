@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shohrux Kino - Haqiqiy Sayt</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Logo dizayni */
+        .logo-container {
+            text-align: center;
+            padding: 60px;
+            background: linear-gradient(135deg, #ff0055, #ffaa00, #00ffaa, #ff0055);
+            background-size: 400% 400%;
+            animation: gradient 8s ease infinite;
+            border-bottom: 6px solid #fff;
+            box-shadow: 0 4px 25px rgba(255, 0, 85, 0.8);
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .logo {
+            font-size: 4.5em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: #fff;
+            text-shadow: 0 0 30px #ff0055, 0 0 40px #ffaa00, 0 0 50px #00ffaa;
+            animation: neon 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes neon {
+            from { text-shadow: 0 0 15px #fff, 0 0 25px #ff0055, 0 0 35px #ffaa00; }
+            to { text-shadow: 0 0 25px #fff, 0 0 35px #ff0055, 0 0 45px #ffaa00; }
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #1a1a1a;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.3em;
+            padding: 12px 25px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #ff0055, #ffaa00);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .navbar a:hover {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, #ffaa00, #ff0055);
+        }
+
+        /* Qidiruv paneli */
+        .search-bar {
+            display: flex;
+            width: 35%;
+            max-width: 450px;
+            margin-right: 20px;
+        }
+
+        .search-bar input {
+            padding: 12px;
+            flex-grow: 1;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            background: #333;
+            color: #fff;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+
+        .search-bar input:focus {
+            background: #444;
+            outline: none;
+        }
+
+        .search-bar button {
+            padding: 12px 25px;
+            border: none;
+            background: #ff0055;
+            color: #fff;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #ffaa00;
+        }
+
+        /* Bosh sahifa */
+        .hero {
+            text-align: center;
+            padding: 120px 20px;
+            background: url('https://source.unsplash.com/random/1920x1080?cinema') no-repeat center/cover;
+            height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.9);
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: 5em;
+            text-shadow: 5px 5px 20px rgba(0, 0, 0, 0.9);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 2em;
+            text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Kinolar bo'limi */
+        .movies-section {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 20px;
+        }
+
+        .movies-section h2 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 40px;
+            color: #ff0055;
+            text-shadow: 0 0 15px #ffaa00;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .movie-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(255, 0, 85, 0.5);
+            transition: transform 0.4s, box-shadow 0.4s;
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+        }
+
+        .movie-card:hover {
+            transform: perspective(1000px) rotateX(3deg) rotateY(3deg);
+            box-shadow: 0 8px 25px rgba(255, 0, 85, 0.7);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .movie-card h3 {
+            margin: 15px;
+            font-size: 1.4em;
+        }
+
+        .movie-card p {
+            margin: 0 15px 15px;
+            font-size: 1em;
+            color: #ccc;
+        }
+
+        .movie-card .details {
+            margin: 0 15px 15px;
+            font-size: 0.9em;
+            color: #ffaa00;
+        }
+
+        .movie-card a {
+            display: block;
+            margin: 15px;
+            padding: 12px;
+            background: #ff0055;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .movie-card a:hover {
+            background: #ffaa00;
+        }
+
+        /* Kirish bo'limi */
+        .auth-section {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px;
+            background-color: #1a1a1a;
+            border-radius: 20px;
+            box-shadow: 0 6px 25px rgba(255, 0, 85, 0.5);
+        }
+
+        .auth-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #ff0055;
+        }
+
+        .auth-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .auth-section input {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background-color: #333;
+            color: #fff;
+            font-size: 1.1em;
+            transition: background 0.3s;
+        }
+
+        .auth-section input:focus {
+            background: #444;
+            outline: none;
+        }
+
+        .auth-section button {
+            padding: 15px;
+            background: #ff0055;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .auth-section button:hover {
+            background: #ffaa00;
+        }
+
+        /* Admin Panel - Modal oynada */
+        .admin-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 1100px;
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 15px 40px rgba(255, 0, 85, 0.7);
+            z-index: 2000;
+            display: none;
+            animation: slideIn 0.6s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translate(-50%, -60%); opacity: 0; }
+            to { transform: translate(-50%, -50%); opacity: 1; }
+        }
+
+        .admin-panel h2 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 40px;
+            color: #ff0055;
+            text-shadow: 0 0 15px #ffaa00;
+        }
+
+        .admin-panel form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .admin-panel input, .admin-panel textarea, .admin-panel select {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background-color: #333;
+            color: #fff;
+            font-size: 1.1em;
+        }
+
+        .admin-panel input[type="file"] {
+            background: none;
+            padding: 10px;
+        }
+
+        .admin-panel button {
+            padding: 15px;
+            background: #ff0055;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .admin-panel button:hover {
+            background: #ffaa00;
+        }
+
+        .content-list {
+            margin-top: 40px;
+        }
+
+        .content-item {
+            background: #333;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-item img {
+            max-width: 120px;
+            border-radius: 8px;
+        }
+
+        /* Modal fon */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1999;
+            display: none;
+        }
+
+        /* Responsive dizayn */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3em;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .navbar a {
+                margin: 5px 0;
+                font-size: 1.1em;
+                padding: 10px 20px;
+            }
+
+            .search-bar {
+                width: 90%;
+                margin: 0 auto;
+            }
+
+            .hero {
+                height: 500px;
+                padding: 60px 10px;
+            }
+
+            .hero h1 {
+                font-size: 3em;
+            }
+
+            .hero p {
+                font-size: 1.5em;
+            }
+
+            .movies-section, .auth-section, .admin-panel {
+                margin: 40px 15px;
+                padding: 25px;
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+
+            .admin-panel {
+                width: 95%;
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2.5em;
+            }
+
+            .navbar a {
+                font-size: 1em;
+                padding: 8px 15px;
+            }
+
+            .search-bar input {
+                font-size: 0.9em;
+            }
+
+            .search-bar button {
+                padding: 10px;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            .movie-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Logo -->
+    <div class="logo-container">
+        <div class="logo">Shohrux Kino</div>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div>
+            <a href="#home">Bosh Sahifa</a>
+            <a href="#movies">Kinolar</a>
+            <a href="#auth">Kirish</a>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Kino qidirish...">
+            <button onclick="searchMovies()">Qidirish</button>
+        </div>
+    </div>
+
+    <!-- Bosh sahifa -->
+    <div class="hero">
+        <h1>Eng Yangi va Zor Kinolar Shohrux Kino'da!</h1>
+        <p>Siz uchun eng yaxshi kino tajribasi – hozir admin sifatida kiring!</p>
+    </div>
+
+    <!-- Kinolar bo'limi -->
+    <div class="movies-section" id="movies">
+        <h2>Kinolar</h2>
+        <div class="movie-grid" id="movie-grid"></div>
+    </div>
+
+    <!-- Kirish bo'limi -->
+    <div class="auth-section" id="auth">
+        <h2>Admin uchun Kirish</h2>
+        <p>Admin: Username: "laurammee", Parol: "shohruxee"</p>
+        <form id="login-form">
+            <input type="text" id="login-username" placeholder="Foydalanuvchi nomi" required>
+            <input type="password" id="login-password" placeholder="Parol" required>
+            <button type="submit">Kirish</button>
+        </form>
+    </div>
+
+    <!-- Modal fon -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="admin-panel">
+        <h2>Admin Ish Stoli</h2>
+        <form id="movie-form" enctype="multipart/form-data">
+            <input type="text" id="movie-title" placeholder="Kino nomi" required>
+            <input type="text" id="movie-image-url" placeholder="Kino rasmi URL (ixtiyoriy)">
+            <input type="file" id="movie-image-file" accept="image/png,image/jpeg" placeholder="Rasm fayl yuklash">
+            <textarea id="movie-description" placeholder="Kino haqida ma'lumot" required></textarea>
+            <input type="text" id="movie-video-url" placeholder="Kino video URL (ixtiyoriy)">
+            <input type="file" id="movie-video-file" accept="video/mp4" placeholder="Video fayl yuklash">
+            <input type="number" id="movie-year" placeholder="Ishlab chiqarilgan yil" required>
+            <input type="text" id="movie-genre" placeholder="Janr (masalan, Drama, Komediya)" required>
+            <input type="text" id="movie-duration" placeholder="Davomiylik (masalan, 2h 22m)" required>
+            <button type="submit">Kino qo'shish</button>
+        </form>
+        <form id="ad-form">
+            <input type="text" id="ad-title" placeholder="Reklama nomi" required>
+            <input type="text" id="ad-image" placeholder="Reklama rasmi URL" required>
+            <input type="text" id="ad-link" placeholder="Reklama linki" required>
+            <button type="submit">Reklama qo'shish</button>
+        </form>
+        <div class="content-list" id="movie-list">
+            <h3>Qo'shilgan Kinolar</h3>
+        </div>
+        <div class="content-list" id="ad-list">
+            <h3>Qo'shilgan Reklamalar</h3>
+        </div>
+        <button onclick="closeAdminPanel()">Yopish</button>
+    </div>
+
+    <script>
+        // Admin panelni yopish
+        function closeAdminPanel() {
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('modal-overlay').style.display = 'none';
+        }
+
+        // Kirish
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await response.json();
+                if (response.ok && data.isAdmin) {
+                    alert('Muvaffaqiyatli kirish!');
+                    document.getElementById('admin-panel').style.display = 'block';
+                    document.getElementById('modal-overlay').style.display = 'block';
+                    fetchMovies();
+                    fetchAds();
+                } else {
+                    alert(data.error || 'Noto\'g\'ri username yoki parol!');
+                }
+            } catch (error) {
+                console.error('Kirishda xato:', error);
+                alert('Server bilan muammo! Server ishlayotganligini tekshiring.');
+            }
+            this.reset();
+        });
+
+        // Kinolarni olish va ko'rsatish
+        async function fetchMovies() {
+            try {
+                const response = await fetch('http://localhost:3000/api/movies');
+                const movies = await response.json();
+                const movieGrid = document.getElementById('movie-grid');
+                const movieList = document.getElementById('movie-list');
+                movieGrid.innerHTML = '';
+                movieList.innerHTML = '<h3>Q\'o\'shilgan Kinolar</h3>';
+
+                movies.forEach(movie => {
+                    const card = document.createElement('div');
+                    card.className = 'movie-card';
+                    card.innerHTML = `
+                        <img src="${movie.image}" alt="${movie.title}" onerror="this.src='https://via.placeholder.com/280x350'">
+                        <h3>${movie.title}</h3>
+                        <p>${movie.description.slice(0, 100)}...</p>
+                        <div class="details">
+                            <span>Yil: ${movie.year}</span><br>
+                            <span>Janr: ${movie.genre}</span><br>
+                            <span>Davomiylik: ${movie.duration}</span>
+                        </div>
+                        ${movie.videoUrl ? `<a href="${movie.videoUrl}" target="_blank">Kino ko'rish</a>` : ''}
+                    `;
+                    movieGrid.appendChild(card);
+
+                    const listItem = document.createElement('div');
+                    listItem.className = 'content-item';
+                    listItem.innerHTML = `
+                        <div>
+                            <strong>${movie.title}</strong><br>
+                            <p>${movie.description.slice(0, 100)}...</p>
+                            <p>Yil: ${movie.year}, Janr: ${movie.genre}, Davomiylik: ${movie.duration}</p>
+                            ${movie.videoUrl ? `<a href="${movie.videoUrl}" target="_blank">Video</a>` : ''}
+                        </div>
+                        <img src="${movie.image}" alt="${movie.title}" onerror="this.src='https://via.placeholder.com/120'">
+                    `;
+                    movieList.appendChild(listItem);
+                });
+            } catch (error) {
+                console.error('Kinolar yuklanmadi:', error);
+                alert('Backend server bilan muammo! Server ishlayotganligini tekshiring.');
+            }
+        }
+
+        // Reklamalarni olish va ko'rsatish
+        async function fetchAds() {
+            try {
+                const response = await fetch('http://localhost:3000/api/ads');
+                const ads = await response.json();
+                const adList = document.getElementById('ad-list');
+                adList.innerHTML = '<h3>Q\'o\'shilgan Reklamalar</h3>';
+
+                ads.forEach(ad => {
+                    const listItem = document.createElement('div');
+                    listItem.className = 'content-item';
+                    listItem.innerHTML = `
+                        <div>
+                            <strong>${ad.title}</strong><br>
+                            <a href="${ad.link}" target="_blank">Link</a>
+                        </div>
+                        <img src="${ad.image}" alt agri="${ad.title}" onerror="this.src='https://via.placeholder.com/120'">
+                    `;
+                    adList.appendChild(listItem);
+                });
+            } catch (error) {
+                console.error('Reklamalar yuklanmadi:', error);
+            }
+        }
+
+        // Kino qo'shish
+        document.getElementById('movie-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('title', document.getElementById('movie-title').value);
+            formData.append('imageUrl', document.getElementById('movie-image-url').value);
+            formData.append('imageFile', document.getElementById('movie-image-file').files[0]);
+            formData.append('description', document.getElementById('movie-description').value);
+            formData.append('videoUrl', document.getElementById('movie-video-url').value);
+            formData.append('videoFile', document.getElementById('movie-video-file').files[0]);
+            formData.append('year', document.getElementById('movie-year').value);
+            formData.append('genre', document.getElementById('movie-genre').value);
+            formData.append('duration', document.getElementById('movie-duration').value);
+
+            try {
+                const response = await fetch('http://localhost:3000/api/movies', {
+                    method: 'POST',
+                    body: formData
+                });
+                if (response.ok) {
+                    alert('Kino muvaffaqiyatli qo\'shildi!');
+                    this.reset();
+                    fetchMovies();
+                } else {
+                    const error = await response.json();
+                    alert(`Kino qo\'shishda xato: ${error.error}`);
+                }
+            } catch (error) {
+                console.error('Kino qo\'shishda xato:', error);
+                alert('Backend server bilan muammo! Server ishlayotganligini tekshiring.');
+            }
+        });
+
+        // Reklama qo'shish
+        document.getElementById('ad-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const title = document.getElementById('ad-title').value;
+            const image = document.getElementById('ad-image').value;
+            const link = document.getElementById('ad-link').value;
+
+            try {
+                const ad = { title, image, link };
+                const response = await fetch('http://localhost:3000/api/ads', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(ad)
+                });
+                if (response.ok) {
+                    alert('Reklama muvaffaqiyatli qo\'shildi!');
+                    this.reset();
+                    fetchAds();
+                } else {
+                    alert('Reklama qo\'shishda xato yuz berdi!');
+                }
+            } catch (error) {
+                console.error('Reklama qo\'shishda xato:', error);
+            }
+        });
+
+        // Qidiruv funksiyasi
+        async function searchMovies() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            try {
+                const response = await fetch('http://localhost:3000/api/movies');
+                const movies = await response.json();
+                const movieGrid = document.getElementById('movie-grid');
+                movieGrid.innerHTML = '';
+
+                const filteredMovies = movies.filter(movie => movie.title.toLowerCase().includes(query));
+                filteredMovies.forEach(movie => {
+                    const card = document.createElement('div');
+                    card.className = 'movie-card';
+                    card.innerHTML = `
+                        <img src="${movie.image}" alt="${movie.title}" onerror="this.src='https://via.placeholder.com/280x350'">
+                        <h3>${movie.title}</h3>
+                        <p>${movie.description.slice(0, 100)}...</p>
+                        <div class="details">
+                            <span>Yil: ${movie.year}</span><br>
+                            <span>Janr: ${movie.genre}</span><br>
+                            <span>Davomiylik: ${movie.duration}</span>
+                        </div>
+                        ${movie.videoUrl ? `<a href="${movie.videoUrl}" target="_blank">Kino ko'rish</a>` : ''}
+                    `;
+                    movieGrid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Qidiruvda xato:', error);
+            }
+        }
+
+        // Sahifa yuklanganda kinolarni olish
+        fetchMovies();
+        fetchAds();
+    </script>
+</body>
+</html>
